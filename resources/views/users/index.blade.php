@@ -1,0 +1,10 @@
+@extends('layouts.app')
+@section('title','Pengguna')
+@section('content')
+<div class="page-heading"><div><h1>Pengguna</h1><p>Kelola akun, role, dan status akses pengguna sistem.</p></div><a href="{{ route('users.create') }}" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Tambah Pengguna</a></div>
+<div class="card"><div class="card-body border-bottom"><form method="GET" class="row g-2"><div class="col-md-4"><input name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari nama atau username..."></div><div class="col-md-3"><select name="role" class="form-select"><option value="">Semua Role</option>@foreach($roles as $role)<option value="{{ $role }}" @selected(request('role')==$role)>{{ $role }}</option>@endforeach</select></div><div class="col-auto"><button class="btn btn-primary">Filter</button><a href="{{ route('users.index') }}" class="btn btn-light">Reset</a></div></form></div>
+<div class="table-responsive"><table class="table table-hover"><thead><tr><th>Pengguna</th><th>Username</th><th>Role</th><th>Status</th><th>Dibuat</th><th class="text-end">Aksi</th></tr></thead><tbody>
+@forelse($items as $item)<tr><td><div class="d-flex align-items-center gap-2"><span class="user-avatar">{{ strtoupper(substr($item->name,0,1)) }}</span><b>{{ $item->name }}</b></div></td><td>{{ $item->username }}</td><td><span class="badge-soft">{{ $item->role }}</span></td><td><span class="badge {{ $item->is_active?'text-bg-success':'text-bg-secondary' }}">{{ $item->is_active?'Aktif':'Nonaktif' }}</span></td><td>{{ $item->created_at?->format('d/m/Y') }}</td><td class="text-end"><a href="{{ route('users.edit',$item) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a><form class="d-inline" method="POST" action="{{ route('users.destroy',$item) }}" onsubmit="return confirm('Hapus akun ini?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+@empty<tr><td colspan="6" class="text-center muted py-4">Belum ada pengguna.</td></tr>@endforelse
+</tbody></table></div><div class="card-body">{{ $items->links() }}</div></div>
+@endsection
